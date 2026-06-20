@@ -217,7 +217,7 @@ app.get('/api/available-slots', async (req, res) => {
 
         const formatted = rows.map(r => ({
             id: r.slot_id,
-            title: 'Available' + (r.slot_category ? ` - ${r.slot_category}` : ''), 
+            title:  (r.slot_category ? `${r.slot_category} ` : '') + '- Available',
             // MUST MATCH: replace space with T and add Z
             start: r.start_time.replace(" ", "T") + "Z" 
         }));
